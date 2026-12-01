@@ -25,6 +25,7 @@
             </div>
             <section>
                 <h2>Mis tareas</h2>
+                <ul id="lista-tareas"></ul>
             </section>
         </main>
         <aside>
@@ -33,5 +34,12 @@
             <p>Pendientes: <span id="pend">0</span></p>
             <p>Completadas: <span id="compl">0</span></p>
         </aside>
+        <template id="plantilla-tarea">
+            <li>
+                <input type="checkbox" class="check">
+                <span class="texto"></span>
+                <button type="button" class="elim">Eliminar</button>
+            </li>
+        </template>
     </body>
 </html>
