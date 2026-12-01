@@ -4,10 +4,9 @@ Aplicacion web de tareas para crear, completar, eliminar y filtrar tareas.
 ## Funcionalidades
 - Crear, completar y eliminar tareas
 - Filtrar por todas, pendientes y completadas.
-- stadísticas en tiempo real
+- Estadísticas en tiempo real
 - Adaptada para móviles y escritorios
 - Datos en LocalStorage.
-- Estadísticas en tiempo real.
 
 ## Tecnologías
 - HTML, CSS Y JavaScript
