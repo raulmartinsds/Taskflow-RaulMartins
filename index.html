@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Taskflow</title>
+    </head>
+    <body>
+        <header>
+            <h1>Taskflow</h1>
+        </header>
+        <main>
+            <section>
+                <h2>Nueva tarea</h2>
+                <form id="form-tareas">
+                    <label for="add-tarea">Escribe una tarea</label>
+                    <input type="text" id="add-tarea" name="tarea" required>
+                    <button type="submit">Añadir</button>
+                </form>
+            </section>
+            <div>
+                <button type="button">Todos</button>
+                <button type="button">Pendientes</button>
+                <button type="button">Completadas</button>
+            </div>
+            <section>
+                <h2>Mis tareas</h2>
+                <ul id="lista-tareas"></ul>
+            </section>
+        </main>
+        <aside>
+            <h2>Estadísticas</h2>
+            <p>Total: <span id="total">0</span></p>
+            <p>Pendientes: <span id="pend">0</span></p>
+            <p>Completadas: <span id="compl">0</span></p>
+        </aside>
+        <template id="plantilla-tarea">
+            <li>
+                <input type="checkbox" class="check">
+                <span class="texto"></span>
+                <button type="button" class="elim">Eliminar</button>
+            </li>
+        </template>
+    </body>
+</html>

@@ -7,7 +7,6 @@ Aplicacion web de tareas para crear, completar, eliminar y filtrar tareas.
 - Estadísticas en tiempo real
 - Adaptada para móviles y escritorios
 - Datos en LocalStorage.
-- Estadísticas en tiempo real.
 
 ## Tecnologías
 - HTML, CSS Y JavaScript
