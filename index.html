@@ -4,50 +4,66 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Taskflow</title>
-        <link rel="stylesheet" href="styles.css">
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            fondo: "#f4f4f4",
+                            cabecera: "#d9d9d9",
+                            panel: "#5c5c5c",
+                            tarjeta: "#2f2f2f",
+                            texto: "#1a1a1a",
+                            acento: "#f97316"
+                        }
+                    }
+                }
+            }
+</script>
     </head>
-    <body>
-        <header>
-            <h1>Taskflow</h1>
+    <body class="m-5 bg-fondo text-texto font-sans">
+        <header class="bg-cabecera p-5 text-center">
+            <h1 class="text-3xl font-bold">Taskflow</h1>
         </header>
-        <div class="contenedor">
-            <main>
+        <div class="contenedor flex flex-col gap-5 mt-5 md:flex-row">
+            <main class="flex-[3] bg-panel text-white p-5 rounded-lg">
                 <section>
-                    <h2>Nueva tarea</h2>
-                    <form id="form-tareas">
-                        <label for="add-tarea">Escribe una tarea</label>
-                        <input type="text" id="add-tarea" name="tarea" required>
-                        <button type="submit">Añadir</button>
+                    <h2 class="text-xl font-semibold mb-3">Nueva tarea</h2>
+                    <form id="form-tareas" class="flex flex-wrap gap-3">
+                        <label for="add-tarea" class="w-full">Escribe una tarea</label>
+                        <input type="text" id="add-tarea" name="tarea" required class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:bg-white">
+                        <button type="submit" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Añadir</button>
                     </form>
                 </section>
-                <div>
-                    <button type="button">Todos</button>
-                    <button type="button">Pendientes</button>
-                    <button type="button">Completadas</button>
+                <div class="flex gap-2 my-5 md:gap-3">
+                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Todos</button>
+                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Pendientes</button>
+                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Completadas</button>
                 </div>
                 <section>
-                    <h2>Mis tareas</h2>
-                    <ul id="lista-tareas">
-                        <li>
-                            <input type="checkbox" class="check">
-        <span class="texto">Tarea de prueba</span>
-        <button type="button">Eliminar</button>
+                    <h2 class="text-xl font-semibold mb-3">Mis tareas</h2>
+                    <ul id="lista-tareas" class="flex flex-col gap-3">
+                        <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
+                            <input type="checkbox" class="check w-5 h-5 cursor-pointer">
+                            <span class="texto flex-1">Tarea de prueba</span>
+                            <button type="button" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
                         </li>
                     </ul>
                 </section>
             </main>
-            <aside>
-                <h2>Estadísticas</h2>
+            <aside class="flex-[2] bg-cabecera p-5 rounded-lg self-stretch md:self-start">
+                <h2 class="text-xl font-semibold mb-3">Estadísticas</h2>
                 <p>Total: <span id="total">0</span></p>
                 <p>Pendientes: <span id="pend">0</span></p>
                 <p>Completadas: <span id="compl">0</span></p>
             </aside>
         </div>
         <template id="plantilla-tarea">
-            <li>
-                <input type="checkbox" class="check">
-                <span class="texto"></span>
-                <button type="button" class="elim">Eliminar</button>
+            <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
+                <input type="checkbox" class="check w-5 h-5 cursor-pointer">
+                <span class="texto flex-1"></span>
+                <button type="button" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
             </li>
         </template>
     </body>
