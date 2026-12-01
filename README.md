@@ -2,18 +2,18 @@
 Aplicacion web de tareas para crear, completar, eliminar y filtrar tareas.
 
 ## Funcionalidades
--Crear, completar y eliminar tareas
--Filtrar por todas, pendientes y completadas.
--Estadísticas en tiempo real
--Adaptada para móviles y escritorios
--Datos en LocalStorage.
--Estadísticas en tiempo real.
+- Crear, completar y eliminar tareas
+- Filtrar por todas, pendientes y completadas.
+- Estadísticas en tiempo real
+- Adaptada para móviles y escritorios
+- Datos en LocalStorage.
+- Estadísticas en tiempo real.
 
 ## Tecnologías
--HTML, CSS Y JavaScript
--Tailwind
--Git y Github
--Vercel
+- HTML, CSS Y JavaScript
+- Tailwind
+- Git y Github
+- Vercel
 
 ## Puesta en marcha
 1. Clonar el repositorio:
