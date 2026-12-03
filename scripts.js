@@ -34,11 +34,17 @@ function render(){
         texto.textContent= tarea.texto;
         const check=copia.querySelector(".check");
         check.checked= tarea.completada;
+        check.setAttribute("aria-label", "Marcar como completada: "+tarea.texto);
+
+        const botonElim = copia.querySelector(".elim");
+        botonElim.setAttribute("aria-label", "Eliminar tarea: "+tarea.texto);
         if(tarea.completada){
             texto.classList.add("line-through", "opacity-60");
         }
         lista.appendChild(copia);
     });
+
+
     const total = tareas.length;
     const completadas = tareas.filter(function(t){
         return t.completada;
@@ -46,6 +52,14 @@ function render(){
     statTotal.textContent=total;
     statCompl.textContent=completadas
     statPend.textContent=total-completadas;;
+
+
+    botonesfiltro.forEach(function (boton) {
+    const activo = boton.dataset.filtro === filtroActual;
+    boton.setAttribute("aria-pressed", activo);
+    boton.classList.toggle("bg-acento", activo);
+    boton.classList.toggle("bg-cabecera", !activo);
+});
 }
 render();
 
@@ -71,6 +85,10 @@ lista.addEventListener("click", function(evento){
         });
         guardar();
         render();
+        const siguiente = lista.querySelector(".elim");
+        if (siguiente) {
+            siguiente.focus();
+        }
     }
 });
 lista.addEventListener("change", function (evento) {
@@ -84,6 +102,10 @@ lista.addEventListener("change", function (evento) {
         tarea.completada = evento.target.checked;
         guardar();
         render();
+        const checkNuevo = lista.querySelector('li[data-id="' + id + '"] .check');
+        if (checkNuevo) {
+            checkNuevo.focus();
+        }
     }
 });
 

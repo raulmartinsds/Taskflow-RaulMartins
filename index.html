@@ -33,14 +33,14 @@
                     <h2 class="text-xl font-semibold mb-3">Nueva tarea</h2>
                     <form id="form-tareas" class="flex flex-wrap gap-3">
                         <label for="add-tarea" class="w-full">Escribe una tarea</label>
-                        <input type="text" id="add-tarea" name="tarea" required class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:bg-white">
-                        <button type="submit" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Añadir</button>
+                        <input type="text" id="add-tarea" name="tarea" required class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento focus:bg-white">
+                        <button type="submit" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Añadir</button>
                     </form>
                 </section>
                 <div class="flex gap-2 my-5 md:gap-3">
-                    <button type="button" data-filtro="todos" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Todos</button>
-                    <button type="button" data-filtro="pendientes" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Pendientes</button>
-                    <button type="button" data-filtro="completadas" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Completadas</button>
+                    <button type="button" data-filtro="todos" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Todos</button>
+                    <button type="button" data-filtro="pendientes" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Pendientes</button>
+                    <button type="button" data-filtro="completadas" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Completadas</button>
                 </div>
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Mis tareas</h2>
@@ -50,16 +50,18 @@
             </main>
             <aside class="flex-[2] bg-cabecera p-5 rounded-lg self-stretch md:self-start">
                 <h2 class="text-xl font-semibold mb-3">Estadísticas</h2>
-                <p>Total: <span id="total">0</span></p>
-                <p>Pendientes: <span id="pend">0</span></p>
-                <p>Completadas: <span id="compl">0</span></p>
+                <div aria-live="polite">
+                    <p>Total: <span id="total">0</span></p>
+                    <p>Pendientes: <span id="pend">0</span></p>
+                    <p>Completadas: <span id="compl">0</span></p>
+                </div>
             </aside>
         </div>
         <template id="plantilla-tarea">
             <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
-                <input type="checkbox" class="check w-5 h-5 cursor-pointer">
+                <input type="checkbox" class="check w-5 h-5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
                 <span class="texto flex-1"></span>
-                <button type="button" class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
+                <button type="button" class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Eliminar</button>
             </li>
         </template>
     </body>
