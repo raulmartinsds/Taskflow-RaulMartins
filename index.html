@@ -24,16 +24,22 @@
 </script>
     </head>
     <body class="m-5 bg-fondo text-texto font-sans">
-        <header class="bg-cabecera p-5 text-center">
+        <header class="max-w-7xl mx-auto bg-cabecera p-5 text-center">
             <h1 class="text-3xl font-bold">Taskflow</h1>
         </header>
-        <div class="contenedor flex flex-col gap-5 mt-5 md:flex-row">
+        <div class="contenedor max-w-7xl mx-auto flex flex-col gap-5 mt-5 md:flex-row">
             <main class="flex-[3] bg-panel text-white p-5 rounded-lg">
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Nueva tarea</h2>
                     <form id="form-tareas" class="flex flex-wrap gap-3">
                         <label for="add-tarea" class="w-full">Escribe una tarea</label>
                         <input type="text" id="add-tarea" name="tarea" required class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento focus:bg-white">
+                        <label for="prioridad" class="sr-only">Prioridad</label>
+                        <select id="prioridad" name="prioridad" class="p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento">
+                            <option value="baja">Baja</option>
+                            <option value="media" selected>Media</option>
+                            <option value="alta">Alta</option>
+                        </select>
                         <button type="submit" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Añadir</button>
                     </form>
                 </section>
@@ -60,7 +66,10 @@
         <template id="plantilla-tarea">
             <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
                 <input type="checkbox" class="check w-5 h-5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
-                <span class="texto flex-1"></span>
+                <div class="flex flex-1 items-center gap-3">
+                    <span class="texto"></span>
+                    <span class="prioridad text-xs font-medium px-2 py-0.5 rounded-full"></span>
+                </div>
                 <button type="button" class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Eliminar</button>
             </li>
         </template>
