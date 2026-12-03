@@ -6,6 +6,7 @@ const statTotal=document.getElementById("total");
 const statPend= document.getElementById("pend");
 const statCompl= document.getElementById("compl");
 const botonesfiltro= document.querySelectorAll("[data-filtro]");
+const selectPrioridad = document.getElementById("prioridad");
 
 let tareas =JSON.parse(localStorage.getItem("tareas")) || [];
 let filtroActual ="todos";
@@ -13,6 +14,11 @@ let filtroActual ="todos";
 function guardar(){
     localStorage.setItem("tareas", JSON.stringify(tareas));
 }
+const coloresPrioridad = {
+    alta: "bg-rose-100 text-rose-700",
+    media: "bg-amber-100 text-amber-700",
+    baja: "bg-emerald-100 text-emerald-700"
+};
 
 function render(){
     lista.innerHTML="";
@@ -38,6 +44,10 @@ function render(){
 
         const botonElim = copia.querySelector(".elim");
         botonElim.setAttribute("aria-label", "Eliminar tarea: "+tarea.texto);
+        const prioridad = tarea.prioridad || "media";
+        const etiqueta = copia.querySelector(".prioridad");
+        etiqueta.textContent = prioridad.charAt(0).toUpperCase() + prioridad.slice(1);
+        etiqueta.className += " " + coloresPrioridad[prioridad];
         if(tarea.completada){
             texto.classList.add("line-through", "opacity-60");
         }
@@ -69,7 +79,7 @@ formulario.addEventListener("submit", function(evento){
     if(texto==""){
         return;
     }
-    const nuevaTarea={id: Date.now(), texto:texto, completada:false};
+    const nuevaTarea={id: Date.now(), texto:texto,prioridad: selectPrioridad.value, completada:false};
     tareas.push(nuevaTarea);
     guardar();
     inputTarea.value="";
