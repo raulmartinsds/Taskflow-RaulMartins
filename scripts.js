@@ -1,0 +1,96 @@
+const formulario= document.getElementById("form-tareas");
+const inputTarea=document.getElementById("add-tarea");
+const lista = document.getElementById("lista-tareas");
+const plantilla = document.getElementById("plantilla-tarea");
+const statTotal=document.getElementById("total");
+const statPend= document.getElementById("pend");
+const statCompl= document.getElementById("compl");
+const botonesfiltro= document.querySelectorAll("[data-filtro]");
+
+let tareas =JSON.parse(localStorage.getItem("tareas")) || [];
+let filtroActual ="todos";
+
+function guardar(){
+    localStorage.setItem("tareas", JSON.stringify(tareas));
+}
+
+function render(){
+    lista.innerHTML="";
+
+    const visibles= tareas.filter(function(tarea){
+        if(filtroActual==="pendientes"){
+            return !tarea.completada;
+        }
+        if(filtroActual === "completadas"){
+            return tarea.completada;
+        }
+        return true;
+    })
+    visibles.forEach(function(tarea) {
+        const copia=plantilla.content.cloneNode(true);
+        const li= copia.querySelector("li");
+        li.dataset.id =tarea.id;
+        const texto= copia.querySelector(".texto");
+        texto.textContent= tarea.texto;
+        const check=copia.querySelector(".check");
+        check.checked= tarea.completada;
+        if(tarea.completada){
+            texto.classList.add("line-through", "opacity-60");
+        }
+        lista.appendChild(copia);
+    });
+    const total = tareas.length;
+    const completadas = tareas.filter(function(t){
+        return t.completada;
+    }).length;
+    statTotal.textContent=total;
+    statCompl.textContent=completadas
+    statPend.textContent=total-completadas;;
+}
+render();
+
+formulario.addEventListener("submit", function(evento){
+    evento.preventDefault();
+    const texto= inputTarea.value.trim();
+    if(texto==""){
+        return;
+    }
+    const nuevaTarea={id: Date.now(), texto:texto, completada:false};
+    tareas.push(nuevaTarea);
+    guardar();
+    inputTarea.value="";
+    render();
+});
+
+lista.addEventListener("click", function(evento){
+    if(evento.target.classList.contains("elim")){
+        const li=evento.target.closest("li");
+        const id=Number(li.dataset.id);
+        tareas= tareas.filter(function(tarea){
+            return tarea.id!==id;
+        });
+        guardar();
+        render();
+    }
+});
+lista.addEventListener("change", function (evento) {
+    if (evento.target.classList.contains("check")) {
+        const li = evento.target.closest("li");
+        const id = Number(li.dataset.id);
+
+        const tarea = tareas.find(function (t) {
+            return t.id === id;
+        });
+        tarea.completada = evento.target.checked;
+        guardar();
+        render();
+    }
+});
+
+botonesfiltro.forEach(function(boton){
+    boton.addEventListener("click", function(){
+        filtroActual=boton.dataset.filtro;
+        render();
+    })
+})
+
