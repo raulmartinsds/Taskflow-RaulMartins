@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Taskflow</title>
         <script src="https://cdn.tailwindcss.com"></script>
+        <script src="scripts.js" defer></script>
         <script>
             tailwind.config = {
                 theme: {
@@ -37,18 +38,13 @@
                     </form>
                 </section>
                 <div class="flex gap-2 my-5 md:gap-3">
-                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Todos</button>
-                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Pendientes</button>
-                    <button type="button" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Completadas</button>
+                    <button type="button" data-filtro="todos" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Todos</button>
+                    <button type="button" data-filtro="pendientes" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Pendientes</button>
+                    <button type="button" data-filtro="completadas" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Completadas</button>
                 </div>
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Mis tareas</h2>
                     <ul id="lista-tareas" class="flex flex-col gap-3">
-                        <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
-                            <input type="checkbox" class="check w-5 h-5 cursor-pointer">
-                            <span class="texto flex-1">Tarea de prueba</span>
-                            <button type="button" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
-                        </li>
                     </ul>
                 </section>
             </main>
@@ -63,7 +59,7 @@
             <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
                 <input type="checkbox" class="check w-5 h-5 cursor-pointer">
                 <span class="texto flex-1"></span>
-                <button type="button" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
+                <button type="button" class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors">Eliminar</button>
             </li>
         </template>
     </body>
