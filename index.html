@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
     <head>
@@ -21,41 +22,93 @@
                     }
                 }
             }
-</script>
+        </script>
     </head>
+
     <body class="m-5 bg-fondo text-texto font-sans">
         <header class="max-w-7xl mx-auto bg-cabecera p-5 text-center">
             <h1 class="text-3xl font-bold">Taskflow</h1>
         </header>
+
         <div class="contenedor max-w-7xl mx-auto flex flex-col gap-5 mt-5 md:flex-row">
             <main class="flex-[3] bg-panel text-white p-5 rounded-lg">
+
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Nueva tarea</h2>
+
                     <form id="form-tareas" class="flex flex-wrap gap-3">
                         <label for="add-tarea" class="w-full">Escribe una tarea</label>
-                        <input type="text" id="add-tarea" name="tarea" required class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento focus:bg-white">
+
+                        <input type="text" id="add-tarea" name="tarea" required
+                            class="flex-1 p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento focus:bg-white">
+
                         <label for="prioridad" class="sr-only">Prioridad</label>
-                        <select id="prioridad" name="prioridad" class="p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento">
+
+                        <select id="prioridad" name="prioridad"
+                            class="p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento">
                             <option value="baja">Baja</option>
                             <option value="media" selected>Media</option>
                             <option value="alta">Alta</option>
                         </select>
-                        <button type="submit" class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Añadir</button>
+
+                        <button type="submit"
+                            class="bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                            Añadir
+                        </button>
                     </form>
                 </section>
                 <div class="flex gap-2 my-5 md:gap-3">
-                    <button type="button" data-filtro="todos" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Todos</button>
-                    <button type="button" data-filtro="pendientes" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Pendientes</button>
-                    <button type="button" data-filtro="completadas" class="flex-1 md:flex-none bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Completadas</button>
+                    <button type="button" data-filtro="todos"
+                        class="flex-1 bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                        Todos
+                    </button>
+
+                    <button type="button" data-filtro="pendientes"
+                        class="flex-1 bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                        Pendientes
+                    </button>
+
+                    <button type="button" data-filtro="completadas"
+                        class="flex-1 bg-cabecera text-texto px-2 md:px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                        Completadas
+                    </button>
                 </div>
+                <div class="flex flex-col gap-2 mb-5">
+                    <label for="filtro-prioridad" class="font-medium">
+                        Filtrar por prioridad:
+                    </label>
+
+                    <select id="filtro-prioridad"
+                        class="w-full p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento">
+                        <option value="todas">Todas las prioridades</option>
+                        <option value="alta">Alta</option>
+                        <option value="media">Media</option>
+                        <option value="baja">Baja</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-col gap-2 mb-5">
+                    <label for="buscar-tarea" class="font-medium">
+                        Buscar tarea:
+                    </label>
+
+                    <input type="search" id="buscar-tarea"
+                        placeholder="Escribe el título de una tarea..."
+                        class="w-full p-2.5 rounded-lg bg-cabecera text-texto focus:outline-none focus:ring-2 focus:ring-acento focus:bg-white">
+                </div>
+
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Mis tareas</h2>
+
                     <ul id="lista-tareas" class="flex flex-col gap-3">
                     </ul>
                 </section>
+
             </main>
+
             <aside class="flex-[2] bg-cabecera p-5 rounded-lg self-stretch md:self-start">
                 <h2 class="text-xl font-semibold mb-3">Estadísticas</h2>
+
                 <div aria-live="polite">
                     <p>Total: <span id="total">0</span></p>
                     <p>Pendientes: <span id="pend">0</span></p>
@@ -63,14 +116,21 @@
                 </div>
             </aside>
         </div>
+
         <template id="plantilla-tarea">
             <li class="flex items-center gap-4 px-4 py-3 bg-tarjeta rounded-lg">
-                <input type="checkbox" class="check w-5 h-5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                <input type="checkbox"
+                    class="check w-5 h-5 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+
                 <div class="flex flex-1 items-center gap-3">
                     <span class="texto"></span>
                     <span class="prioridad text-xs font-medium px-2 py-0.5 rounded-full"></span>
                 </div>
-                <button type="button" class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Eliminar</button>
+
+                <button type="button"
+                    class="elim bg-cabecera text-texto px-5 py-2.5 rounded-lg cursor-pointer hover:bg-acento hover:text-white transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">
+                    Eliminar
+                </button>
             </li>
         </template>
     </body>
