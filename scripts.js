@@ -61,7 +61,12 @@ function render() {
         tarea.prioridad === prioridadActual;
 
     return coincideEstado && coincidePrioridad;
-});
+    });
+
+    visibles.sort(function (a, b) {
+    const orden = { alta: 1, media: 2, baja: 3 };
+    return orden[a.prioridad] - orden[b.prioridad];
+    });
 
     visibles.forEach(function (tarea) {
         const copia = plantilla.content.cloneNode(true);
@@ -98,8 +103,10 @@ function render() {
     botonesfiltro.forEach(function (boton) {
         const activo = boton.dataset.filtro === filtroActual;
         boton.setAttribute("aria-pressed", activo);
-        boton.classList.toggle("bg-acento", activo);
+        boton.classList.toggle("bg-petroleo", activo);
+        boton.classList.toggle("text-white", activo);
         boton.classList.toggle("bg-cabecera", !activo);
+        boton.classList.toggle("text-petroleo", !activo);
     });
 }
 
