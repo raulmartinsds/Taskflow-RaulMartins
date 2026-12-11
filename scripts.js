@@ -7,6 +7,7 @@ const statPend = document.getElementById("pend");
 const statCompl = document.getElementById("compl");
 const botonesfiltro = document.querySelectorAll("[data-filtro]");
 const selectPrioridad = document.getElementById("prioridad");
+const inputBusqueda = document.getElementById("buscar-tarea");
 
 const estadoCarga = document.getElementById("estado-carga");
 const estadoError = document.getElementById("estado-error");
@@ -18,6 +19,7 @@ let filtroActual = "todos";
 
 const filtroPrioridad = document.getElementById("filtro-prioridad");
 let prioridadActual = "todas";
+let busquedaActual = "";
 
 const coloresPrioridad = {
     alta: "bg-rose-100 text-rose-700",
@@ -59,8 +61,10 @@ function render() {
     const coincidePrioridad =
         prioridadActual === "todas" ||
         tarea.prioridad === prioridadActual;
+    const coincideBusqueda = 
+        tarea.texto.toLowerCase().includes(busquedaActual);    
 
-    return coincideEstado && coincidePrioridad;
+    return coincideEstado && coincidePrioridad&&coincideBusqueda;
     });
 
     visibles.sort(function (a, b) {
@@ -205,6 +209,10 @@ botonesfiltro.forEach(function (boton) {
 
 filtroPrioridad.addEventListener("change", function () {
     prioridadActual = filtroPrioridad.value;
+    render();
+});
+inputBusqueda.addEventListener("input", function () {
+    busquedaActual = inputBusqueda.value.trim().toLowerCase();
     render();
 });
 
