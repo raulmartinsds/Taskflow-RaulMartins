@@ -1,4 +1,3 @@
-
 const formulario = document.getElementById("form-tareas");
 const inputTarea = document.getElementById("add-tarea");
 const lista = document.getElementById("lista-tareas");
@@ -8,20 +7,14 @@ const statPend = document.getElementById("pend");
 const statCompl = document.getElementById("compl");
 const botonesfiltro = document.querySelectorAll("[data-filtro]");
 const selectPrioridad = document.getElementById("prioridad");
-const filtroPrioridad = document.getElementById("filtro-prioridad");
-const inputBusqueda = document.getElementById("buscar-tarea");
 
-let tareas = JSON.parse(localStorage.getItem("tareas")) || [];
+const estadoCarga = document.getElementById("estado-carga");
+const estadoError = document.getElementById("estado-error");
+const mensajeError = document.getElementById("mensaje-error");
+const botonReintentar = document.getElementById("btn-reintentar");
+
+let tareas = [];
 let filtroActual = "todos";
-let prioridadActual = "todas";
-let busquedaActual = "";
-
-/**
- * Guarda el array de tareas en LocalStorage.
- */
-function guardar() {
-    localStorage.setItem("tareas", JSON.stringify(tareas));
-}
 
 const coloresPrioridad = {
     alta: "bg-rose-100 text-rose-700",
@@ -29,229 +22,166 @@ const coloresPrioridad = {
     baja: "bg-emerald-100 text-emerald-700"
 };
 
-const PRIORIDADES = ["baja", "media", "alta"];
-
-/**
- * Devuelve una prioridad permitida.
- * @param {string} valor - Prioridad seleccionada en el formulario.
- * @returns {string} `valor` si es "baja", "media" o "alta"; en caso contrario, "media".
- */
-function prioridadValida(valor) {
-    return PRIORIDADES.includes(valor) ? valor : "media";
+function setCargando(cargando) {
+    estadoCarga.classList.toggle("hidden", !cargando);
 }
 
-/**
- * Filtra las tareas según su estado, prioridad y texto de búsqueda.
- * @returns {Array<{id: number, texto: string, prioridad: string, completada: boolean}>} Tareas que deben mostrarse.
- */
-function tareasVisibles() {
-    return tareas.filter(function (tarea) {
-        const coincideEstado =
-            filtroActual === "todos" ||
-            (filtroActual === "pendientes" && !tarea.completada) ||
-            (filtroActual === "completadas" && tarea.completada);
-
-        const coincidePrioridad =
-            prioridadActual === "todas" ||
-            tarea.prioridad === prioridadActual;
-
-        const coincideBusqueda =
-            tarea.texto.toLocaleLowerCase("es").includes(busquedaActual);
-
-        return coincideEstado && coincidePrioridad && coincideBusqueda;
-    });
+function mostrarError(texto, permitirReintento) {
+    mensajeError.textContent = texto;
+    botonReintentar.classList.toggle("hidden", !permitirReintento);
+    estadoError.classList.remove("hidden");
 }
 
-/**
- * Pone en mayúscula la primera letra de un texto.
- * @param {string} texto - Texto que se va a transformar.
- * @returns {string} Texto con la primera letra en mayúscula.
- */
-function capitalizar(texto) {
-    return texto.charAt(0).toUpperCase() + texto.slice(1);
+function ocultarError() {
+    estadoError.classList.add("hidden");
+    mensajeError.textContent = "";
 }
 
-/**
- * Crea el elemento de lista de una tarea y lo añade al DOM.
- * @param {{id: number, texto: string, prioridad: string, completada: boolean}} tarea - Tarea que se va a pintar.
- */
-function pintarTarea(tarea) {
-    const copia = plantilla.content.cloneNode(true);
-    const li = copia.querySelector("li");
-    li.dataset.id = tarea.id;
-
-    const texto = copia.querySelector(".texto");
-    texto.textContent = tarea.texto;
-
-    if (tarea.completada) {
-        texto.classList.add("line-through", "opacity-60");
+function mensajeDe(error) {
+    if (error instanceof TypeError) {
+        return "No se pudo conectar con el servidor.";
     }
-
-    const check = copia.querySelector(".check");
-    check.checked = tarea.completada;
-    check.setAttribute("aria-label", "Marcar como completada: " + tarea.texto);
-
-    copia.querySelector(".elim").setAttribute("aria-label", "Eliminar tarea: " + tarea.texto);
-
-    const clave = coloresPrioridad[tarea.prioridad] ? tarea.prioridad : "media";
-    const etiqueta = copia.querySelector(".prioridad");
-    etiqueta.textContent = capitalizar(clave);
-    etiqueta.classList.add(...coloresPrioridad[clave].split(" "));
-
-    lista.appendChild(copia);
+    return error.message;
 }
 
-/**
- * Actualiza los contadores de total, pendientes y completadas.
- */
-function pintarEstadisticas() {
+function render() {
+    lista.innerHTML = "";
+
+    const visibles = tareas.filter(function (tarea) {
+        if (filtroActual === "pendientes") {
+            return !tarea.completada;
+        }
+        if (filtroActual === "completadas") {
+            return tarea.completada;
+        }
+        return true;
+    });
+
+    visibles.forEach(function (tarea) {
+        const copia = plantilla.content.cloneNode(true);
+        const li = copia.querySelector("li");
+        li.dataset.id = tarea.id;
+        const texto = copia.querySelector(".texto");
+        texto.textContent = tarea.texto;
+        const check = copia.querySelector(".check");
+        check.checked = tarea.completada;
+        check.setAttribute("aria-label", "Marcar como completada: " + tarea.texto);
+
+        const botonElim = copia.querySelector(".elim");
+        botonElim.setAttribute("aria-label", "Eliminar tarea: " + tarea.texto);
+
+        const prioridad = tarea.prioridad || "media";
+        const etiqueta = copia.querySelector(".prioridad");
+        etiqueta.textContent = prioridad.charAt(0).toUpperCase() + prioridad.slice(1);
+        etiqueta.className += " " + coloresPrioridad[prioridad];
+
+        if (tarea.completada) {
+            texto.classList.add("line-through", "opacity-60");
+        }
+        lista.appendChild(copia);
+    });
+
     const total = tareas.length;
-
-    const completadas = tareas.filter(function (tarea) {
-        return tarea.completada;
+    const completadas = tareas.filter(function (t) {
+        return t.completada;
     }).length;
-
     statTotal.textContent = total;
     statCompl.textContent = completadas;
     statPend.textContent = total - completadas;
-}
 
-/**
- * Marca el botón del filtro que está activo.
- */
-function marcarFiltroActivo() {
     botonesfiltro.forEach(function (boton) {
         const activo = boton.dataset.filtro === filtroActual;
-
-        boton.setAttribute("aria-pressed", String(activo));
+        boton.setAttribute("aria-pressed", activo);
         boton.classList.toggle("bg-acento", activo);
         boton.classList.toggle("bg-cabecera", !activo);
     });
 }
 
-/**
- * Vuelve a pintar la lista, las estadísticas y el filtro activo.
- */
-function render() {
-    lista.innerHTML = "";
-    tareasVisibles().forEach(pintarTarea);
-    pintarEstadisticas();
-    marcarFiltroActivo();
+async function cargarTareas() {
+    ocultarError();
+    setCargando(true);
+    try {
+        tareas = await obtenerTareas();
+        render();
+    } catch (error) {
+        mostrarError(mensajeDe(error), true);
+    } finally {
+        setCargando(false);
+    }
 }
 
-render();
-
-inputTarea.addEventListener("input", function () {
-    inputTarea.setCustomValidity("");
-});
-
-formulario.addEventListener("submit", function (evento) {
+formulario.addEventListener("submit", async function (evento) {
     evento.preventDefault();
+    ocultarError();
 
     const texto = inputTarea.value.trim();
-
     if (texto === "") {
-        inputTarea.setCustomValidity("Escribe una tarea.");
-        inputTarea.reportValidity();
         return;
     }
 
-    inputTarea.setCustomValidity("");
+    const botonAnadir = formulario.querySelector('button[type="submit"]');
+    botonAnadir.disabled = true;
 
-    const nuevaTarea = {
-        id: Date.now(),
-        texto: texto,
-        prioridad: prioridadValida(selectPrioridad.value),
-        completada: false
-    };
-
-    tareas.push(nuevaTarea);
-    guardar();
-    inputTarea.value = "";
-    render();
+    try {
+        const creada = await crearTareaApi({
+            texto: texto,
+            prioridad: selectPrioridad.value
+        });
+        tareas.push(creada);
+        inputTarea.value = "";
+        render();
+    } catch (error) {
+        mostrarError(mensajeDe(error), false);
+    } finally {
+        botonAnadir.disabled = false;
+    }
 });
 
-lista.addEventListener("click", function (evento) {
+lista.addEventListener("click", async function (evento) {
     if (evento.target.classList.contains("elim")) {
         const li = evento.target.closest("li");
         const id = Number(li.dataset.id);
+        ocultarError();
 
-        tareas = tareas.filter(function (tarea) {
-            return tarea.id !== id;
-        });
-
-        guardar();
-        render();
-
-        const siguiente = lista.querySelector(".elim");
-
-        if (siguiente) {
-            siguiente.focus();
+        try {
+            await eliminarTareaApi(id);
+            tareas = tareas.filter(function (tarea) {
+                return tarea.id !== id;
+            });
+            render();
+            const siguiente = lista.querySelector(".elim");
+            if (siguiente) {
+                siguiente.focus();
+            }
+        } catch (error) {
+            mostrarError(mensajeDe(error), false);
         }
     }
 });
 
-/**
- * Obtiene el id de la tarea asociada a un elemento de la lista.
- * @param {Element} elemento - Elemento situado dentro del `li` de la tarea.
- * @returns {number} Id numérico de la tarea.
- */
-function idDesde(elemento) {
-    return Number(elemento.closest("li").dataset.id);
-}
+lista.addEventListener("change", async function (evento) {
+    if (evento.target.classList.contains("check")) {
+        const check = evento.target;
+        const li = check.closest("li");
+        const id = Number(li.dataset.id);
+        ocultarError();
 
-/**
- * Cambia el estado de una tarea, la guarda y vuelve a pintar la lista.
- * @param {number} id - Id de la tarea.
- * @param {boolean} completada - Nuevo estado de la tarea.
- * @returns {boolean} `true` si la tarea existía y se actualizó.
- */
-function marcarCompletada(id, completada) {
-    const tarea = tareas.find(function (t) {
-        return t.id === id;
-    });
-
-    if (!tarea) {
-        return false;
+        try {
+            const actualizada = await actualizarTareaApi(id, { completada: check.checked });
+            tareas = tareas.map(function (t) {
+                return t.id === id ? actualizada : t;
+            });
+            render();
+            const checkNuevo = lista.querySelector('li[data-id="' + id + '"] .check');
+            if (checkNuevo) {
+                checkNuevo.focus();
+            }
+        } catch (error) {
+            check.checked = !check.checked;
+            mostrarError(mensajeDe(error), false);
+        }
     }
-
-    tarea.completada = completada;
-    guardar();
-    render();
-
-    return true;
-}
-
-/**
- * Devuelve el foco al checkbox de una tarea.
- * @param {number} id - Id de la tarea.
- */
-function enfocarCheck(id) {
-    const checkNuevo = lista.querySelector('li[data-id="' + id + '"] .check');
-
-    if (checkNuevo) {
-        checkNuevo.focus();
-    }
-}
-
-/**
- * Actualiza una tarea cuando cambia su checkbox.
- * @param {Event} evento - Evento change de la lista.
- */
-function alCompletarTarea(evento) {
-    if (!evento.target.classList.contains("check")) {
-        return;
-    }
-
-    const id = idDesde(evento.target);
-    const actualizada = marcarCompletada(id, evento.target.checked);
-
-    if (actualizada) {
-        enfocarCheck(id);
-    }
-}
-
-lista.addEventListener("change", alCompletarTarea);
+});
 
 botonesfiltro.forEach(function (boton) {
     boton.addEventListener("click", function () {
@@ -260,18 +190,6 @@ botonesfiltro.forEach(function (boton) {
     });
 });
 
-/**
- * Actualiza el filtro de prioridad seleccionado.
- */
-filtroPrioridad.addEventListener("change", function () {
-    prioridadActual = filtroPrioridad.value;
-    render();
-});
+botonReintentar.addEventListener("click", cargarTareas);
 
-/**
- * Actualiza la búsqueda mientras el usuario escribe.
- */
-inputBusqueda.addEventListener("input", function () {
-    busquedaActual = inputBusqueda.value.trim().toLocaleLowerCase("es");
-    render();
-});
+cargarTareas();
