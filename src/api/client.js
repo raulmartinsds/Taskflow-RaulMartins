@@ -5,7 +5,7 @@ const esLocal =
 
 const API_URL = esLocal
     ? "http://localhost:3000/api/v1/tasks"
-    : "https://TU-API.vercel.app/api/v1/tasks";
+    : "https://taskflow-api-eosin.vercel.app/api/v1/tasks";
 
 async function manejarRespuesta(respuesta) {
     if (respuesta.status === 204) {
