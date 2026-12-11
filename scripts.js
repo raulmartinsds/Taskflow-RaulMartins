@@ -16,6 +16,9 @@ const botonReintentar = document.getElementById("btn-reintentar");
 let tareas = [];
 let filtroActual = "todos";
 
+const filtroPrioridad = document.getElementById("filtro-prioridad");
+let prioridadActual = "todas";
+
 const coloresPrioridad = {
     alta: "bg-rose-100 text-rose-700",
     media: "bg-amber-100 text-amber-700",
@@ -48,14 +51,17 @@ function render() {
     lista.innerHTML = "";
 
     const visibles = tareas.filter(function (tarea) {
-        if (filtroActual === "pendientes") {
-            return !tarea.completada;
-        }
-        if (filtroActual === "completadas") {
-            return tarea.completada;
-        }
-        return true;
-    });
+    const coincideEstado =
+        filtroActual === "todos" ||
+        (filtroActual === "pendientes" && !tarea.completada) ||
+        (filtroActual === "completadas" && tarea.completada);
+
+    const coincidePrioridad =
+        prioridadActual === "todas" ||
+        tarea.prioridad === prioridadActual;
+
+    return coincideEstado && coincidePrioridad;
+});
 
     visibles.forEach(function (tarea) {
         const copia = plantilla.content.cloneNode(true);
@@ -188,6 +194,11 @@ botonesfiltro.forEach(function (boton) {
         filtroActual = boton.dataset.filtro;
         render();
     });
+});
+
+filtroPrioridad.addEventListener("change", function () {
+    prioridadActual = filtroPrioridad.value;
+    render();
 });
 
 botonReintentar.addEventListener("click", cargarTareas);
