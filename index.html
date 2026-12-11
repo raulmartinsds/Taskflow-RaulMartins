@@ -6,6 +6,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>Taskflow</title>
         <script src="https://cdn.tailwindcss.com"></script>
+        <script src="src/api/client.js" defer></script>
         <script src="scripts.js" defer></script>
         <script>
             tailwind.config = {
@@ -99,7 +100,13 @@
 
                 <section>
                     <h2 class="text-xl font-semibold mb-3">Mis tareas</h2>
-
+                    <div id="estado-carga" class="hidden py-4 text-center animate-pulse" role="status">
+                        Conectando con el servidor...
+                    </div>
+                    <div id="estado-error" class="hidden mb-3 flex items-center justify-between gap-3 rounded-lg bg-red-100 px-4 py-3 text-red-800" role="alert">
+                        <span id="mensaje-error"></span>
+                        <button type="button" id="btn-reintentar" class="hidden underline font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento">Reintentar</button>
+                    </div>
                     <ul id="lista-tareas" class="flex flex-col gap-3">
                     </ul>
                 </section>
